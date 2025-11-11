@@ -1,9 +1,9 @@
-﻿namespace DoIt.Domain.Core.TaskAgg.DTOs
+﻿namespace DoIt.Domain.Core.ToDoAgg.DTOs
 {
-    public class NewTaskDTO
+    public class NewToDoDTO
     {
         public string Title { get; set; }
-        public string Description { get; set; }
+        public string? Description { get; set; }
         public Guid CategoryId { get; set; }
         public Guid UserId { get; set; }
         public DateTime DueDate { get; set; }
