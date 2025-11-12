@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انجامش بده</title>
+    @* <link rel="stylesheet" href="@Url.Content("~/css/Authentication.css")" /> *@
+    <link rel="stylesheet" href="~/css/Authentication.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="site-text">وب سایت انجامش بده - پلتفرمی برای مدیریت کار ها</div>
+        <div class="container">
+            <div class="image">
+                <img src="~/image/Authentication/AuthenticationPageImg.jpg" alt="تصویر">
+            </div>
+            @RenderBody()
+        </div>
+    </div>
+
+    @if (ViewData["Error"] is not null)
+    {
+        <div id="errorPopup">@ViewData["Error"]</div>
+    }
+    <script src="~/js/ErrorPopUp.js"></script>
+</body>
+</html>

@@ -13,8 +13,8 @@ namespace DoIt.Infra.DB.SqlServer.EF.Configurations
             builder.HasIndex(u => u.Username).IsUnique();
 
             builder.Property(u => u.Username).IsRequired().HasMaxLength(32);
-            builder.Property(u => u.FirstName).IsRequired().HasMaxLength(32);
-            builder.Property(u => u.LastName).IsRequired().HasMaxLength(32);
+            builder.Property(u => u.FirstName).IsRequired().HasMaxLength(32).IsUnicode();
+            builder.Property(u => u.LastName).IsRequired().HasMaxLength(32).IsUnicode();
             builder.Property(u => u.PasswordHash).IsRequired();
         }
     }

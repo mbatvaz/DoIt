@@ -34,6 +34,7 @@ namespace DoIt.Infra.DB.SqlServer.EF.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(32)
+                        .IsUnicode(true)
                         .HasColumnType("nvarchar(32)");
 
                     b.Property<Guid>("UserId")
@@ -64,6 +65,7 @@ namespace DoIt.Infra.DB.SqlServer.EF.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(150)
+                        .IsUnicode(true)
                         .HasColumnType("nvarchar(150)");
 
                     b.Property<DateTime>("DueDate")
@@ -77,6 +79,7 @@ namespace DoIt.Infra.DB.SqlServer.EF.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(50)
+                        .IsUnicode(true)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<Guid>("UserId")
@@ -103,11 +106,13 @@ namespace DoIt.Infra.DB.SqlServer.EF.Migrations
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(32)
+                        .IsUnicode(true)
                         .HasColumnType("nvarchar(32)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(32)
+                        .IsUnicode(true)
                         .HasColumnType("nvarchar(32)");
 
                     b.Property<string>("PasswordHash")
@@ -129,26 +134,44 @@ namespace DoIt.Infra.DB.SqlServer.EF.Migrations
 
             modelBuilder.Entity("DoIt.Domain.Core.CategoryAgg.Entities.Category", b =>
                 {
-                    b.HasOne("DoIt.Domain.Core.UserAgg.Entities.User", null)
-                        .WithMany()
+                    b.HasOne("DoIt.Domain.Core.UserAgg.Entities.User", "user")
+                        .WithMany("Categories")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("user");
                 });
 
             modelBuilder.Entity("DoIt.Domain.Core.TaskAgg.Entities.ToDo", b =>
                 {
-                    b.HasOne("DoIt.Domain.Core.CategoryAgg.Entities.Category", null)
-                        .WithMany()
+                    b.HasOne("DoIt.Domain.Core.CategoryAgg.Entities.Category", "Category")
+                        .WithMany("ToDos")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DoIt.Domain.Core.UserAgg.Entities.User", null)
-                        .WithMany()
+                    b.HasOne("DoIt.Domain.Core.UserAgg.Entities.User", "user")
+                        .WithMany("ToDos")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("user");
+                });
+
+            modelBuilder.Entity("DoIt.Domain.Core.CategoryAgg.Entities.Category", b =>
+                {
+                    b.Navigation("ToDos");
+                });
+
+            modelBuilder.Entity("DoIt.Domain.Core.UserAgg.Entities.User", b =>
+                {
+                    b.Navigation("Categories");
+
+                    b.Navigation("ToDos");
                 });
 #pragma warning restore 612, 618
         }

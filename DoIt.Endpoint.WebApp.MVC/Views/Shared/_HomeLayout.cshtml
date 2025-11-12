@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انجامش بده</title>
+    <link rel="stylesheet" href="~/css/Home.css">
+</head>
+<body>
+@RenderBody()
+
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <h3>افزودن کار جدید</h3>
+        <input type="text" id="taskTitle" placeholder="عنوان کار" />
+        <textarea id="taskDesc" placeholder="توضیحات"></textarea>
+        <input type="date" id="taskDate" />
+        <select id="taskCategory">
+            <option>کار شخصی</option>
+            <option>کاری</option>
+        </select>
+        <button id="saveTask">ذخیره</button>
+        <button id="closeModal">بستن</button>
+    </div>
+</div>
+
+<script src="~/js/AddNewToDoPopUp.js"></script>
+</body>
+</html>

@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DoIt.Domain.Core\DoIt.Domain.Core.csproj" />
+    <ProjectReference Include="..\DoIt.Infra.DB.SqlServer.EF\DoIt.Infra.DB.SqlServer.EF.csproj" />
+  </ItemGroup>
+
 </Project>

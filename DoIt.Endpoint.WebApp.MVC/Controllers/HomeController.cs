@@ -1,32 +1,20 @@
-using DoIt.Endpoint.WebApp.MVC.Models;
+using DoIt.Endpoint.WebApp.MVC.DataBase;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace DoIt.Endpoint.WebApp.MVC.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        public IActionResult All()
         {
-            _logger = logger;
-        }
-
-        public IActionResult Index()
-        {
+            ViewData["UserFullName"] = CurrentUser.FullName;
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult LogOut()
         {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            CurrentUser.Clear();
+            return RedirectToAction("Login", "Authentication");
         }
     }
 }

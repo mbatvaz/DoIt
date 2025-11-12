@@ -15,10 +15,7 @@
     <Folder Include="ToDoAgg\Data\" />
     <Folder Include="ToDoAgg\Enums\" />
     <Folder Include="ToDoAgg\Services\" />
-    <Folder Include="UserAgg\AppServices\" />
-    <Folder Include="UserAgg\Data\" />
     <Folder Include="UserAgg\Enums\" />
-    <Folder Include="UserAgg\Services\" />
   </ItemGroup>
 
 </Project>

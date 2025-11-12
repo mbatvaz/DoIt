@@ -1,0 +1,22 @@
+﻿@model RegisterViewModels
+@{
+    Layout = "_AuthenticationLayout";
+}
+<form
+    class="box-form"
+    asp-controller="Authentication"
+    asp-action="Register"
+    method="post">
+
+    <h2>ساخت حساب کاربری</h2>
+    <input type="text" asp-for="Username" placeholder="نام کاربری" id="username"/>
+    <input type="password" asp-for="Password" placeholder="رمز عبور" id="password"/>
+    <input type="password" asp-for="ConfirmPassword" placeholder="تکرار رمز عبور" id="confirmPassword"/>
+    <input type="text" asp-for="FirstName" placeholder="نام" id="firstName"/>
+    <input type="text" asp-for="LastName" placeholder="نام خانوادگی" id="lastName"/>
+
+    <div class="buttons">
+        <button type="submit" class="btn-create">ایجاد</button>
+        <a asp-controller="Authentication" asp-action="Login" class="btn-back">بازگشت</a>
+    </div>
+</form>

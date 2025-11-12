@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.1.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -14,7 +15,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DoIt.Domain.AppServices\DoIt.Domain.AppServices.csproj" />
+    <ProjectReference Include="..\DoIt.Domain.Core\DoIt.Domain.Core.csproj" />
+    <ProjectReference Include="..\DoIt.Domain.Services\DoIt.Domain.Services.csproj" />
+    <ProjectReference Include="..\DoIt.Infra.DA.Refos.EF\DoIt.Infra.DA.Refos.EF.csproj" />
     <ProjectReference Include="..\DoIt.Infra.DB.SqlServer.EF\DoIt.Infra.DB.SqlServer.EF.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\font\" />
+    <Folder Include="wwwroot\image\Authentication\" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,226 @@
+﻿@font-face {
+    font-family: "Vazir-Thin";
+    src: url("../font/Vazir-Thin.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Vazir-Light";
+    src: url("../font/Vazir-Light.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Vazir";
+    src: url("../font/Vazir.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Vazir-Medium";
+    src: url("../font/Vazir-Medium.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Vazir-Bold";
+    src: url("../font/Vazir-Bold.ttf") format("truetype");
+}
+
+#errorPopup {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff8f8;
+    color: rgb(171, 30, 30);
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 9999;
+    font-family: Vazir, sans-serif;
+    transition: opacity 0.3s ease;
+}
+
+#errorPopup.show {
+    display: block;
+    opacity: 1;
+}
+
+#errorPopup.hide {
+    opacity: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f0f2f5;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.site-text {
+    font-family: "Vazir-Light";
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 50px;
+    color: #9c9c9c;
+}
+
+.container {
+    display: flex;
+    width: 800px;
+    max-width: 90%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.box-form {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: right;
+}
+
+.box-form h2 {
+    font-family: "Vazir-Thin";
+    margin: 0 0 20px 0;
+    text-align: right;
+}
+
+.box-form input {
+    font-family: "Vazir-Light";
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-login {
+    font-family: "Vazir";
+    flex: 7;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px;
+}
+
+.btn-register {
+    font-family: "Vazir";
+    color: #2575fc;
+    flex: 3;
+    background: #ffffff;
+    font-weight: bold;
+    border: 1px solid #2575fc;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee;
+}
+
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.container {
+    display: flex;
+    width: 800px;
+    max-width: 90%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-create {
+    flex: 7;
+    font-family: "Vazir";
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 12px;
+}
+
+.btn-back {
+    flex: 3;
+    font-family: "Vazir";
+    background: white;
+    color: #2575fc;
+    font-weight: bold;
+    border: 1px solid #2575fc;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee;
+}
+
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* تصویر فیت باشه */
+}
+
+@media(max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .image {
+        height: 250px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn-login,
+    .btn-register {
+        flex: unset;
+        width: 100%;
+    }
+}

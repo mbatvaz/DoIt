@@ -11,10 +11,10 @@ namespace DoIt.Infra.DB.SqlServer.EF.Configurations
         {
             builder.HasKey(c => c.Id);
 
-            builder.HasOne<User>().WithMany().HasForeignKey(c => c.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(c => c.user).WithMany(u => u.Categories)
+                .HasForeignKey(c => c.UserId).OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(c => c.Title).IsRequired().HasMaxLength(32);
+            builder.Property(c => c.Title).IsRequired().HasMaxLength(32).IsUnicode();
         }
     }
 }

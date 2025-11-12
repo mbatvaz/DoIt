@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DoIt.Domain.Core\DoIt.Domain.Core.csproj" />
+  </ItemGroup>
+
 </Project>
