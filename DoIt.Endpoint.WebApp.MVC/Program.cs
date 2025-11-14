@@ -1,6 +1,4 @@
-using DoIt.Domain.AppServices.Category;
-using DoIt.Domain.AppServices.ToDo;
-using DoIt.Domain.AppServices.User;
+using DoIt.Domain.AppServices;
 using DoIt.Domain.Core.CategoryAgg.AppServices;
 using DoIt.Domain.Core.CategoryAgg.Data;
 using DoIt.Domain.Core.CategoryAgg.Services;
@@ -10,8 +8,7 @@ using DoIt.Domain.Core.ToDoAgg.Services;
 using DoIt.Domain.Core.UserAgg.AppServices;
 using DoIt.Domain.Core.UserAgg.Data;
 using DoIt.Domain.Core.UserAgg.Services;
-using DoIt.Domain.Services.ToDo;
-using DoIt.Domain.Services.User;
+using DoIt.Domain.Services;
 using DoIt.Infra.DA.Refos.EF;
 using DoIt.Infra.DB.SqlServer.EF;
 using Microsoft.EntityFrameworkCore;

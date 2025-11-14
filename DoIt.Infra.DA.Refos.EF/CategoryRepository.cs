@@ -1,7 +1,6 @@
 ﻿using DoIt.Domain.Core.CategoryAgg.Data;
 using DoIt.Domain.Core.CategoryAgg.DTOs;
 using DoIt.Domain.Core.CategoryAgg.Entities;
-using DoIt.Domain.Core.UserAgg.Entities;
 using DoIt.Infra.DB.SqlServer.EF;
 using Microsoft.EntityFrameworkCore;
 

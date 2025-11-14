@@ -3,19 +3,19 @@ using DoIt.Domain.Core.UserAgg.Data;
 using DoIt.Domain.Core.UserAgg.DTOs;
 using DoIt.Domain.Core.UserAgg.Services;
 
-namespace DoIt.Domain.Services.User
+namespace DoIt.Domain.Services
 {
     public class UserServices(
-        IUserRepository _userRepo) 
+        IUserRepository userRepo) 
         : IUserServices
     {
         public bool UsernameExists(string username) 
-            => _userRepo.IsUsernameAvailable(username);
+            => userRepo.IsUsernameAvailable(username);
 
         public bool AddNewUser(NewUserDTO newUser)
-            => _userRepo.SetNewUser(newUser);
+            => userRepo.SetNewUser(newUser);
 
         public CurrentUserDataDTO? Authenticate(AuthenticationDataDTO authenticationData)
-            => _userRepo.UserExists(authenticationData);
+            => userRepo.UserExists(authenticationData);
     }
 }

@@ -9,14 +9,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace DoIt.Endpoint.WebApp.MVC.Controllers
 {
     public class HomeController(
-        ICategoryAppServices _categoryAppServices,
-        IToDoAppServices _toDoAppServices) : Controller
+        ICategoryAppServices categoryAppServices,
+        IToDoAppServices toDoAppServices) : Controller
     {
         public IActionResult Index(FilterFormModelView model)
         {
             ViewData["UserFullName"] = CurrentUser.FullName;
-            ViewData["CategoryList"] = _categoryAppServices.LoadCategoryList(CurrentUser.Id);
-            ViewData["DoToList"] = _toDoAppServices.LoadToDoList(new ToDoFilterDTO()
+            ViewData["CategoryList"] = categoryAppServices.LoadCategoryList(CurrentUser.Id);
+            ViewData["DoToList"] = toDoAppServices.LoadToDoList(new ToDoFilterDTO()
             {
                 UserId = CurrentUser.Id,
                 CategoryId = model.CategoryId,
@@ -51,7 +51,7 @@ namespace DoIt.Endpoint.WebApp.MVC.Controllers
                 return RedirectToAction("Index");
             }
 
-            var result = _toDoAppServices.Add(new NewToDoDTO()
+            var result = toDoAppServices.Add(new NewToDoDTO()
             {
                 CategoryId = model.CategoryId,
                 Description = model.Description,
@@ -67,13 +67,13 @@ namespace DoIt.Endpoint.WebApp.MVC.Controllers
 
         public IActionResult CompleteTask(Guid id)
         {
-            _toDoAppServices.Complete(id, CurrentUser.Id);
+            toDoAppServices.Complete(id, CurrentUser.Id);
             return RedirectToAction("Index");
         }
 
         public IActionResult DeleteTask(Guid id)
         {
-            _toDoAppServices.Delete(id, CurrentUser.Id);
+            toDoAppServices.Delete(id, CurrentUser.Id);
             return RedirectToAction("Index");
         }
         #endregion
@@ -88,7 +88,7 @@ namespace DoIt.Endpoint.WebApp.MVC.Controllers
                 return RedirectToAction("Index");
             }
 
-            var result = _categoryAppServices.AddNewCategory(new NewCategoryDTO()
+            var result = categoryAppServices.AddNewCategory(new NewCategoryDTO()
             {
                 Title = model.Title,
                 UserId = CurrentUser.Id
@@ -101,7 +101,7 @@ namespace DoIt.Endpoint.WebApp.MVC.Controllers
 
         public IActionResult DeleteCategory(Guid id)
         {
-            var result = _categoryAppServices.Delete(id, CurrentUser.Id);
+            var result = categoryAppServices.Delete(id, CurrentUser.Id);
             if (!result.IsSuccess)
                 TempData["Error"] = result.Message;
 

@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace DoIt.Domain.Services.User
+namespace DoIt.Domain.Services
 {
     public class PasswordHasherServices : IPasswordHasherServices
     {
