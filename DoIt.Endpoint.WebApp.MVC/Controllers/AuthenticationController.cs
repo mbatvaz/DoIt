@@ -28,7 +28,7 @@ namespace DoIt.Endpoint.WebApp.MVC.Controllers
             if (result.IsSuccess)
             {
                 CurrentUser.Set(result.Data.Id, result.Data.Username, result.Data.FullName);
-                return RedirectToAction("All", "Home");
+                return RedirectToAction("Index", "Home");
             }
 
             ViewData["Error"] = result.Message;

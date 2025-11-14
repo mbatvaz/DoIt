@@ -4,27 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>انجامش بده</title>
-    <link rel="stylesheet" href="~/css/Home.css">
+    <title>لیست کارهای من</title>
+    <link href="~/css/Home.css" rel="stylesheet">
 </head>
 <body>
-@RenderBody()
-
-<div class="modal" id="addModal">
-    <div class="modal-content">
-        <h3>افزودن کار جدید</h3>
-        <input type="text" id="taskTitle" placeholder="عنوان کار" />
-        <textarea id="taskDesc" placeholder="توضیحات"></textarea>
-        <input type="date" id="taskDate" />
-        <select id="taskCategory">
-            <option>کار شخصی</option>
-            <option>کاری</option>
-        </select>
-        <button id="saveTask">ذخیره</button>
-        <button id="closeModal">بستن</button>
-    </div>
-</div>
-
-<script src="~/js/AddNewToDoPopUp.js"></script>
+    @RenderBody()
+    @if (TempData["Error"] is not null)
+    {
+        <div id="errorPopup">@TempData["Error"]</div>
+    }
+    <script src="~/js/Home.js"></script>
+    <script src="~/js/ErrorPopUp.js"></script>
 </body>
 </html>

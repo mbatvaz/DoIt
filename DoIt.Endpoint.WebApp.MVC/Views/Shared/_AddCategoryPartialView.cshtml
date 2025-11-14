@@ -1,0 +1,8 @@
+﻿@model NewCategoryModelView
+
+<div class="new-category-input" id="newCategoryInput">
+    <form asp-controller="Home" asp-action="AddNewCategory" method="post">
+        <input type="text" asp-for="Title" class="form-input" placeholder="نام دسته‌بندی جدید..."
+               id="categoryInput" required>
+    </form>
+</div>

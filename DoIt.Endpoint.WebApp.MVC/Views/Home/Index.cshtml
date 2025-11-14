@@ -1,0 +1,144 @@
+﻿@using DoIt.Domain.Core.CategoryAgg.DTOs
+@using DoIt.Domain.Core.ToDoAgg.DTOs
+@model FilterFormModelView
+@{
+    Layout = "_HomeLayout";
+}
+<div class="container">
+    <div class="sidebar">
+        <button type="button" class="btn btn-primary" onclick="openTaskModal()">
+            افزودن کار جدید
+        </button>
+
+        <div class="category-select">
+            <div class="category-dropdown" tabindex="0">
+                <span id="selectedCategory">مدیریت دسته بندی</span>
+            </div>
+            <div class="category-list">
+                @foreach (var c in (List<CategoryInfoDTO>)ViewData["CategoryList"])
+                {
+                    <div class="category-item">@c.Title
+                        <a asp-controller="Home"
+                           asp-action="DeleteCategory"
+                           asp-route-id="@c.CategoryId"
+                           class="delete-category">×</a>
+                    </div>
+                }
+                <div class="category-item add-new" onclick="showAddCategory()">
+                    ➕ افزودن دسته‌بندی جدید
+                </div>
+            </div>
+            @Html.Partial("_AddCategoryPartialView", new NewCategoryModelView())
+        </div>
+
+        <div class="section-title">نمایش بر اساس وضعیت</div>
+        <div class="filter-section">
+            <button type="submit"
+                    name="FilterStatus"
+                    value="All"
+                    form="mainFilterForm"
+                    class="btn btn-filter @(Model.FilterStatus == "All" ? "active" : "")">
+                همه کارها
+            </button>
+
+            <button type="submit"
+                    name="FilterStatus"
+                    value="Completed"
+                    form="mainFilterForm"
+                    class="btn btn-filter @(Model.FilterStatus == "Completed" ? "active" : "")">
+                کارهای انجام شده
+            </button>
+
+            <button type="submit"
+                    name="FilterStatus"
+                    value="Pending"
+                    form="mainFilterForm"
+                    class="btn btn-filter @(Model.FilterStatus == "Pending" ? "active" : "")">
+                کارهای در انتظار
+            </button>
+
+            <button type="submit"
+                    name="FilterStatus"
+                    value="Overdue"
+                    form="mainFilterForm"
+                    class="btn btn-filter @(Model.FilterStatus == "Overdue" ? "active" : "")">
+                کارهای عقب افتاده
+            </button>
+        </div>
+
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-name">👤 @ViewData["UserFullName"]</div>
+                <a asp-controller="Authentication" asp-action="Login" class="btn btn-logout">خروج از حساب کاربری</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="search-sort-bar">
+            <form id="mainFilterForm" asp-controller="Home" asp-action="Index" method="get" class="search-form">
+                <div class="search-box">
+                    <input asp-for="SearchInput" type="text" class="search-input" placeholder="جستجو در کارها...">
+                </div>
+
+                <div class="sort-box">
+                    <select asp-for="CategoryId" class="sort-select" required>
+                        <option value="@Guid.Empty" selected>همه دسته بندی ها</option>
+                        @foreach (var c in (List<CategoryInfoDTO>)ViewData["CategoryList"])
+                        {
+                            <option value="@c.CategoryId">@c.Title</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="sort-box">
+                    <select name="sortBy" class="sort-select">
+                        <option value="@null" selected>مرتب‌سازی بر اساس...</option>
+                        <option value="title">عنوان</option>
+                        <option value="deadline">سررسید</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <div class="tasks-grid">
+            @foreach (var t in (List<ToDoInfoDTO>)ViewData["DoToList"])
+            {
+                <div class="task-card">
+                    @if (t.IsCompleted)
+                    {
+                        <div class="task-status-bar completed"></div>
+                    }
+                    else
+                    {
+                        if(DateTime.Now < t.DueDate)
+                        {
+                            <div class="task-status-bar pending"></div>
+                        }
+                        else
+                        {
+                            <div class="task-status-bar overdue"></div>
+                        }
+                    }
+                    <div class="task-content">
+                        <div class="task-title">@t.Title</div>
+                        <div class="task-description">@t.Description</div>
+                        <div class="task-meta">
+                            <div class="task-deadline">⏰ مهلت: @t.DueDate.ToString("yyyy/MM/dd")</div>
+                            <div><span class="task-category">@t.CategoryTitle</span></div>
+                        </div>
+                        <div class="task-actions">
+                            @if (!t.IsCompleted)
+                            {
+                                <a asp-controller="Home" asp-action="CompleteTask" asp-route-id="@t.Id" class="task-btn task-btn-complete">✓ انجام شد</a>
+                            }
+                            <a asp-controller="Home" asp-action="DeleteTask" asp-route-id="@t.Id" class="task-btn task-btn-delete">حذف</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_AddTaskPartialView", new NewTaskViewModel())

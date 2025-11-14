@@ -1,0 +1,40 @@
+﻿@using DoIt.Domain.Core.CategoryAgg.DTOs
+@model NewTaskViewModel
+
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-header">افزودن کار جدید</div>
+
+        <form asp-controller="Home" asp-action="AddNewTask" method="post">
+            <div class="form-group">
+                <label class="form-label">عنوان کار</label>
+                <input type="text" asp-for="Title" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">توضیحات</label>
+                <textarea asp-for="Description" class="form-textarea"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">مهلت انجام</label>
+                <input type="date" asp-for="Deadline" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">دسته‌بندی</label>
+                <select asp-for="CategoryId" class="form-select" required>
+                    @foreach(var c in (List<CategoryInfoDTO>)ViewData["CategoryList"])
+                        {
+                            <option value="@c.CategoryId">@c.Title</option>
+                        }
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">ذخیره کار</button>
+                <button type="button" class="btn btn-filter" style="flex: 1;" onclick="closeTaskModal()">انصراف</button>
+            </div>
+        </form>
+    </div>
+</div>

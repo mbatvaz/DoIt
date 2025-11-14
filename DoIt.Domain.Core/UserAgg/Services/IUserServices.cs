@@ -5,7 +5,7 @@ namespace DoIt.Domain.Core.UserAgg.Services
 {
     public interface IUserServices
     {
-        bool UsernameCheck(string username);
+        bool UsernameExists(string username);
 
         bool AddNewUser(NewUserDTO newUser);
 

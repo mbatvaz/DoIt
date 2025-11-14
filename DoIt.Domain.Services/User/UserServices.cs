@@ -9,7 +9,7 @@ namespace DoIt.Domain.Services.User
         IUserRepository _userRepo) 
         : IUserServices
     {
-        public bool UsernameCheck(string username) 
+        public bool UsernameExists(string username) 
             => _userRepo.IsUsernameAvailable(username);
 
         public bool AddNewUser(NewUserDTO newUser)

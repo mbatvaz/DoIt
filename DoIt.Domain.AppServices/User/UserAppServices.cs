@@ -11,7 +11,7 @@ namespace DoIt.Domain.AppServices.User
     {
         public Result<bool> Register(NewUserDTO dto)
         {
-            if(_userServices.UsernameCheck(dto.Username))
+            if(_userServices.UsernameExists(dto.Username))
                 return Result<bool>.Failure("نام کاربری دیگری وارد کنید");
             
             dto.PasswordHash = _passwordHasher.GeneratePasswordHash(dto.PasswordHash);

@@ -2,7 +2,7 @@
 {
     public class CurrentUser
     {
-        public static Guid? Id { get; private set; }
+        public static Guid Id { get; private set; }
         public static string? Username { get; private set; }
         public static string? FullName { get; private set; }
 
@@ -15,7 +15,7 @@
 
         public static void Clear()
         {
-            Id = null;
+            Id = Guid.Empty;
             Username = null;
             FullName = null;
         }

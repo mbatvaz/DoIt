@@ -7,14 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CategoryAgg\AppServices\" />
-    <Folder Include="CategoryAgg\Data\" />
     <Folder Include="CategoryAgg\Enums\" />
-    <Folder Include="CategoryAgg\Services\" />
-    <Folder Include="ToDoAgg\AppServices\" />
-    <Folder Include="ToDoAgg\Data\" />
     <Folder Include="ToDoAgg\Enums\" />
-    <Folder Include="ToDoAgg\Services\" />
     <Folder Include="UserAgg\Enums\" />
   </ItemGroup>
 
